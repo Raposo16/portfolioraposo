@@ -628,11 +628,12 @@ const L = (pt,en,es) => ({pt,en,es});
 /* Vídeos (mesmos dados do portfólio atual). principal = vitrine grande. */
 const SUB = {
   games: L("Games","Games","Games"), viagem: L("Viagem","Travel","Viajes"), vlogs: L("Vlogs","Vlogs","Vlogs"),
-  infantil: L("Entretenimento","Entertainment","Entretenimiento"), fitness: L("Fitness","Fitness","Fitness"), aprim: L("Aprimoramento","Enhancement","Mejora")
+  infantil: L("Entretenimento","Entertainment","Entretenimiento"), fitness: L("Fitness","Fitness","Fitness"), aprim: L("Aprimoramento","Enhancement","Mejora"), futebol: L("Futebol","Football","Fútbol")
 };
 const yt = (id, titulo, canal, sub, extra={}) => ({id, titulo, canal, sub,
   desc: L(`Edição para o canal ${canal}.`, `Editing for the ${canal} channel.`, `Edición para el canal ${canal}.`), ...extra});
 const VIDEOS = [
+  yt("Lvc8QP1UJPU", L("BASTIDORES DAS ÚLTIMAS SEMANAS DE BRASILEIRÃO! Lutamos contra o rebaixamento 😰","Behind the scenes of the last weeks of the Brasileirão: we fought relegation 😰","¡Detrás de cámaras de las últimas semanas del Brasileirão! Luchamos contra el descenso 😰"), "Hugo Souza", SUB.futebol, {desc:L("Edição para o canal do Hugo Souza, goleiro do Corinthians e da Seleção Brasileira.","Editing for Hugo Souza, goalkeeper for Corinthians and the Brazil national team.","Edición para Hugo Souza, portero del Corinthians y de la Selección de Brasil.")}),
   yt("kzO1vLPsTuY", L("Esse jogo acabou com minha paciência (Level Devil #1)","This game ended my patience (Level Devil #1)","Este juego acabó con mi paciencia (Level Devil #1)"), "Potetos Deu Play", SUB.games, {principal:true, desc:L("Edição e thumbnail para o canal Potetos Deu Play.","Editing and thumbnail for the Potetos Deu Play channel.","Edición y miniatura para el canal Potetos Deu Play.")}),
   yt("P378KlLbGTA", L("Fomos os primeiros do mundo a jogar GTA 6!","We were the first in the world to play GTA 6!","¡Fuimos los primeros del mundo en jugar GTA 6!"), "Potetos Deu Play", SUB.games),
   yt("OV-ylnygKgg", L("Não jogue esse jogo às 3h da manhã","Don't play this game at 3 AM","No juegues este juego a las 3 de la mañana"), "Potetos Deu Play", SUB.games),
@@ -667,6 +668,7 @@ const THUMBS = [
 ];
 /* Canais. foto/ig só onde já existem no site atual. */
 const CANAIS = [
+  {n:"Hugo Souza", foto:"clientes/hugo-souza.jpg", yt:"goleirohugosouza"},
   {n:"Potetos Deu Play", foto:"clientes/potetos-deu-play.jpg", yt:"PotetosDeuPlay"},
   {n:"Antonela Braga", foto:"clientes/antonela-braga.jpg", ig:"antonelabraga"},
   {n:"Emilly Vicky", foto:"clientes/emilly-vicky.jpg", ig:"emillyvickof"},
@@ -758,7 +760,7 @@ function renderAll(){
   // filtros
   const subs=[...new Set(VIDEOS.map(v=>T(v.sub)))];
   $("#chips").innerHTML=[t("todos"),...subs].map((s,i)=>`<button class="chip" data-f="${i?esc(s):"todos"}" aria-pressed="${(i?s:"todos")===filtro}">${esc(s)}</button>`).join("");
-  $("#grid").innerHTML=(LANG==="en"?[...VIDEOS.filter(v=>v.aviso&&v.id!=="pNpMRCMHWjU"),...VIDEOS.filter(v=>!v.aviso),...VIDEOS.filter(v=>v.id==="pNpMRCMHWjU")]:VIDEOS).map(v=>`<article class="item rv" data-sub="${esc(T(v.sub))}"><button class="card" data-vid="${v.id}" aria-label="${esc(T(v.titulo))}">${v.aviso?`<span class="tag">Edit enhancement</span>`:""}${img(v)}<span class="play" aria-hidden="true"></span></button><div class="meta"><h3>${esc(T(v.titulo))}</h3><p><b>${esc(v.canal)}</b> · ${esc(T(v.sub))}</p>${v.aviso?`<p class="aviso">${esc(AVISO)}</p>`:""}</div></article>`).join("");
+  $("#grid").innerHTML=(LANG==="en"?[...VIDEOS.filter(v=>v.id==="Lvc8QP1UJPU"),...VIDEOS.filter(v=>v.aviso&&v.id!=="pNpMRCMHWjU"),...VIDEOS.filter(v=>!v.aviso&&v.id!=="Lvc8QP1UJPU"),...VIDEOS.filter(v=>v.id==="pNpMRCMHWjU")]:VIDEOS).map(v=>`<article class="item rv" data-sub="${esc(T(v.sub))}"><button class="card" data-vid="${v.id}" aria-label="${esc(T(v.titulo))}">${v.aviso?`<span class="tag">Edit enhancement</span>`:""}${img(v)}<span class="play" aria-hidden="true"></span></button><div class="meta"><h3>${esc(T(v.titulo))}</h3><p><b>${esc(v.canal)}</b> · ${esc(T(v.sub))}</p>${v.aviso?`<p class="aviso">${esc(AVISO)}</p>`:""}</div></article>`).join("");
   aplicaFiltro();
 
   // thumbs
@@ -781,9 +783,9 @@ function renderAll(){
 }
 /* vitrine giratória: ordem = VITRINE; começa no do meio (Leozinn) */
 const AVISO="Notice: this is an editing enhancement of an existing channel's video.";
-const VITRINE_PT=["kzO1vLPsTuY","P378KlLbGTA","aVg9EVSKEI4","OV-ylnygKgg","AbwvD3kMCe0","QXnHaYcERTU","h_HO1Cl8ePY","om2nfCoXRlk","VEZ-RyPVkJk","itXl2HKcY_c","rTHDaHe5RPc","gt2_XKcwvNA","kI4MBIVZYrw","8xGPS7JHm0I","DdpckM69HsQ","teCZLRFOlaI","pNpMRCMHWjU"];
+const VITRINE_PT=["Lvc8QP1UJPU","kzO1vLPsTuY","P378KlLbGTA","aVg9EVSKEI4","OV-ylnygKgg","AbwvD3kMCe0","QXnHaYcERTU","h_HO1Cl8ePY","om2nfCoXRlk","VEZ-RyPVkJk","itXl2HKcY_c","rTHDaHe5RPc","gt2_XKcwvNA","kI4MBIVZYrw","8xGPS7JHm0I","DdpckM69HsQ","teCZLRFOlaI","pNpMRCMHWjU"];
 /* em inglês, o vídeo de aprimoramento abre no centro; Victor fica à esquerda e Leozinn à direita */
-const VITRINE_EN=["itXl2HKcY_c","aVg9EVSKEI4","7Dt32X6qCb0","pZMju7yFyw0","VEZ-RyPVkJk","rTHDaHe5RPc","kzO1vLPsTuY","P378KlLbGTA","OV-ylnygKgg","AbwvD3kMCe0","QXnHaYcERTU","h_HO1Cl8ePY","om2nfCoXRlk","gt2_XKcwvNA","kI4MBIVZYrw","8xGPS7JHm0I","DdpckM69HsQ","teCZLRFOlaI","pNpMRCMHWjU"];
+const VITRINE_EN=["Lvc8QP1UJPU","itXl2HKcY_c","aVg9EVSKEI4","7Dt32X6qCb0","pZMju7yFyw0","VEZ-RyPVkJk","rTHDaHe5RPc","kzO1vLPsTuY","P378KlLbGTA","OV-ylnygKgg","AbwvD3kMCe0","QXnHaYcERTU","h_HO1Cl8ePY","om2nfCoXRlk","gt2_XKcwvNA","kI4MBIVZYrw","8xGPS7JHm0I","DdpckM69HsQ","teCZLRFOlaI","pNpMRCMHWjU"];
 let VITRINE=VITRINE_PT;
 let atual=0;
 function renderVitrine(){
@@ -854,7 +856,7 @@ function layDeck(){
   document.querySelectorAll("#ddots button").forEach((b,i)=>b.setAttribute("aria-current",i===dTopo));
 }
 /* faixa de canais + frase que acende com a rolagem */
-const FAIXA=[["Emilly Vick","emilly-vicky","32.7M"],["Katlenof","katlenof","18.5M"],["Void X","void-x","746K"],["Antonela Braga","antonela-braga","194K"],["Potetos Deu Play","potetos-deu-play","247K"],["Victor Nômade Nutella","victor-nomade-nutella","77K"],["Kaique Nômade","kaique-nomade",""],["Albbino","albbino",""]];
+const FAIXA=[["Hugo Souza","hugo-souza","60K"],["Emilly Vick","emilly-vicky","32.7M"],["Katlenof","katlenof","18.5M"],["Void X","void-x","746K"],["Antonela Braga","antonela-braga","194K"],["Potetos Deu Play","potetos-deu-play","247K"],["Victor Nômade Nutella","victor-nomade-nutella","77K"],["Kaique Nômade","kaique-nomade",""],["Albbino","albbino",""]];
 const MOSAICO=["VEZ-RyPVkJk","kzO1vLPsTuY","teCZLRFOlaI","h_HO1Cl8ePY","gt2_XKcwvNA","8xGPS7JHm0I","DdpckM69HsQ"];
 function renderDinamico(){
   $("#mtrack").innerHTML=[...FAIXA,...FAIXA].map(([n,f,x])=>`<div class="mchip"><img src="clientes/${f}.jpg" alt="" loading="lazy"><b>${esc(n)}</b>${x?`<small>${LANG==="en"?x:x.replace(".",",")}</small>`:""}</div>`).join("");
@@ -973,6 +975,7 @@ renderAll(); observa();
 const L3=(pt,en,es)=>({pt,en,es});
 const ED=L3("Edição","Editing","Edición"), EDT=L3("Edição e thumbnail","Editing and thumbnail","Edición y miniatura");
 const V_PT = [
+  {id:"Lvc8QP1UJPU", t:L3("BASTIDORES DAS ÚLTIMAS SEMANAS DE BRASILEIRÃO! Lutamos contra o rebaixamento 😰","Behind the scenes of the last weeks of the Brasileirão: we fought relegation 😰","¡Detrás de cámaras de las últimas semanas del Brasileirão! Luchamos contra el descenso 😰"), c:"Hugo Souza", d:L3("Goleiro do Corinthians e da Seleção","Corinthians & Brazil national team goalkeeper","Portero del Corinthians y de la Selección")},
   {id:"kzO1vLPsTuY", t:L3("Esse jogo acabou com minha paciência (Level Devil #1)","This game ended my patience (Level Devil #1)","Este juego acabó con mi paciencia (Level Devil #1)"), c:"Potetos Deu Play", d:EDT},
   {id:"teCZLRFOlaI", t:L3("Por dentro do hotel número 1 do mundo","Inside the world's #1 hotel","Dentro del hotel número 1 del mundo"), c:"Victor Nômade Nutella", d:ED},
   {id:"h_HO1Cl8ePY", t:L3("Saí na noite de Halloween nas Filipinas (e fui atacado)","I Went Out on Halloween Night in the Philippines (and got attacked)","Salí en la noche de Halloween en Filipinas (y me atacaron)"), c:"Kaique Nômade", d:EDT},
@@ -985,7 +988,7 @@ const TAJ=[
   {id:"itXl2HKcY_c", t:L3("Our Son is Moving Out...","Our Son is Moving Out...","Our Son is Moving Out..."), c:"Taj and B Family", d:ED},
   {id:"aVg9EVSKEI4", t:L3("Can I survive 24 hours of GTA 6 without my wife losing it?","Can I survive 24 hours of GTA 6 without my wife losing it?","Can I survive 24 hours of GTA 6 without my wife losing it?"), c:"Taj and B Family", d:ED},
 ];
-const V_EN=[...TAJ, V_PT[0], V_PT[2], V_PT[1], V_PT[4]];
+const V_EN=[V_PT[0], ...TAJ, V_PT[1], V_PT[3], V_PT[2], V_PT[5]];
 const lingua=()=>{ try{ return LANG; }catch(e){ return "pt"; } };
 const TX=v=>(v&&typeof v==="object")?(v[lingua()]??v.pt):v;
 let VIDEOS=V_PT;
@@ -1184,7 +1187,7 @@ medir(); idioma(); requestAnimationFrame(quadro);
 
   document.querySelectorAll(".gr-seta").forEach(b=>b.onclick=()=>(b.dataset.g==="v"?gV:gT).passo(+b.dataset.n));
   let fEst="todos", fYt="todos", ultLang=null;
-  const ordem=()=> lg()==="en"?[...VIDEOS.filter(v=>v.aviso&&v.id!=="pNpMRCMHWjU"),...VIDEOS.filter(v=>!v.aviso),...VIDEOS.filter(v=>v.id==="pNpMRCMHWjU")]:VIDEOS;
+  const ordem=()=> lg()==="en"?[...VIDEOS.filter(v=>v.id==="Lvc8QP1UJPU"),...VIDEOS.filter(v=>v.aviso&&v.id!=="pNpMRCMHWjU"),...VIDEOS.filter(v=>!v.aviso&&v.id!=="Lvc8QP1UJPU"),...VIDEOS.filter(v=>v.id==="pNpMRCMHWjU")]:VIDEOS;
   function filtros(){
     const est=[...new Set(VIDEOS.map(v=>T(v.sub)))], yts=[...new Set(VIDEOS.filter(v=>!v.aviso).map(v=>v.canal))];
     const chip=(tipo,val,rot,on)=>`<button class="chip" data-gr="${tipo}" data-val="${esc(val)}" aria-pressed="${on}">${esc(rot)}</button>`;
