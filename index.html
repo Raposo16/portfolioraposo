@@ -760,7 +760,7 @@ function renderAll(){
   // filtros
   const subs=[...new Set(VIDEOS.map(v=>T(v.sub)))];
   $("#chips").innerHTML=[t("todos"),...subs].map((s,i)=>`<button class="chip" data-f="${i?esc(s):"todos"}" aria-pressed="${(i?s:"todos")===filtro}">${esc(s)}</button>`).join("");
-  $("#grid").innerHTML=(LANG==="en"?[...VIDEOS.filter(v=>v.id==="Lvc8QP1UJPU"),...VIDEOS.filter(v=>v.aviso&&v.id!=="pNpMRCMHWjU"),...VIDEOS.filter(v=>!v.aviso&&v.id!=="Lvc8QP1UJPU"),...VIDEOS.filter(v=>v.id==="pNpMRCMHWjU")]:VIDEOS).map(v=>`<article class="item rv" data-sub="${esc(T(v.sub))}"><button class="card" data-vid="${v.id}" aria-label="${esc(T(v.titulo))}">${v.aviso?`<span class="tag">Edit enhancement</span>`:""}${img(v)}<span class="play" aria-hidden="true"></span></button><div class="meta"><h3>${esc(T(v.titulo))}</h3><p><b>${esc(v.canal)}</b> · ${esc(T(v.sub))}</p>${v.aviso?`<p class="aviso">${esc(AVISO)}</p>`:""}</div></article>`).join("");
+  $("#grid").innerHTML=(LANG==="en"?[...VIDEOS.filter(v=>v.aviso&&v.id!=="pNpMRCMHWjU"),...VIDEOS.filter(v=>!v.aviso&&v.id!=="Lvc8QP1UJPU"),...VIDEOS.filter(v=>v.id==="Lvc8QP1UJPU"),...VIDEOS.filter(v=>v.id==="pNpMRCMHWjU")]:VIDEOS).map(v=>`<article class="item rv" data-sub="${esc(T(v.sub))}"><button class="card" data-vid="${v.id}" aria-label="${esc(T(v.titulo))}">${v.aviso?`<span class="tag">Edit enhancement</span>`:""}${img(v)}<span class="play" aria-hidden="true"></span></button><div class="meta"><h3>${esc(T(v.titulo))}</h3><p><b>${esc(v.canal)}</b> · ${esc(T(v.sub))}</p>${v.aviso?`<p class="aviso">${esc(AVISO)}</p>`:""}</div></article>`).join("");
   aplicaFiltro();
 
   // thumbs
@@ -785,7 +785,7 @@ function renderAll(){
 const AVISO="Notice: this is an editing enhancement of an existing channel's video.";
 const VITRINE_PT=["Lvc8QP1UJPU","kzO1vLPsTuY","P378KlLbGTA","aVg9EVSKEI4","OV-ylnygKgg","AbwvD3kMCe0","QXnHaYcERTU","h_HO1Cl8ePY","om2nfCoXRlk","VEZ-RyPVkJk","itXl2HKcY_c","rTHDaHe5RPc","gt2_XKcwvNA","kI4MBIVZYrw","8xGPS7JHm0I","DdpckM69HsQ","teCZLRFOlaI","pNpMRCMHWjU"];
 /* em inglês, o vídeo de aprimoramento abre no centro; Victor fica à esquerda e Leozinn à direita */
-const VITRINE_EN=["Lvc8QP1UJPU","itXl2HKcY_c","aVg9EVSKEI4","7Dt32X6qCb0","pZMju7yFyw0","VEZ-RyPVkJk","rTHDaHe5RPc","kzO1vLPsTuY","P378KlLbGTA","OV-ylnygKgg","AbwvD3kMCe0","QXnHaYcERTU","h_HO1Cl8ePY","om2nfCoXRlk","gt2_XKcwvNA","kI4MBIVZYrw","8xGPS7JHm0I","DdpckM69HsQ","teCZLRFOlaI","pNpMRCMHWjU"];
+const VITRINE_EN=["itXl2HKcY_c","aVg9EVSKEI4","7Dt32X6qCb0","pZMju7yFyw0","Lvc8QP1UJPU","VEZ-RyPVkJk","rTHDaHe5RPc","kzO1vLPsTuY","P378KlLbGTA","OV-ylnygKgg","AbwvD3kMCe0","QXnHaYcERTU","h_HO1Cl8ePY","om2nfCoXRlk","gt2_XKcwvNA","kI4MBIVZYrw","8xGPS7JHm0I","DdpckM69HsQ","teCZLRFOlaI","pNpMRCMHWjU"];
 let VITRINE=VITRINE_PT;
 let atual=0;
 function renderVitrine(){
@@ -988,7 +988,7 @@ const TAJ=[
   {id:"itXl2HKcY_c", t:L3("Our Son is Moving Out...","Our Son is Moving Out...","Our Son is Moving Out..."), c:"Taj and B Family", d:ED},
   {id:"aVg9EVSKEI4", t:L3("Can I survive 24 hours of GTA 6 without my wife losing it?","Can I survive 24 hours of GTA 6 without my wife losing it?","Can I survive 24 hours of GTA 6 without my wife losing it?"), c:"Taj and B Family", d:ED},
 ];
-const V_EN=[V_PT[0], ...TAJ, V_PT[1], V_PT[3], V_PT[2], V_PT[5]];
+const V_EN=[...TAJ, V_PT[1], V_PT[3], V_PT[2], V_PT[5], V_PT[0]];
 const lingua=()=>{ try{ return LANG; }catch(e){ return "pt"; } };
 const TX=v=>(v&&typeof v==="object")?(v[lingua()]??v.pt):v;
 let VIDEOS=V_PT;
@@ -1187,7 +1187,7 @@ medir(); idioma(); requestAnimationFrame(quadro);
 
   document.querySelectorAll(".gr-seta").forEach(b=>b.onclick=()=>(b.dataset.g==="v"?gV:gT).passo(+b.dataset.n));
   let fEst="todos", fYt="todos", ultLang=null;
-  const ordem=()=> lg()==="en"?[...VIDEOS.filter(v=>v.id==="Lvc8QP1UJPU"),...VIDEOS.filter(v=>v.aviso&&v.id!=="pNpMRCMHWjU"),...VIDEOS.filter(v=>!v.aviso&&v.id!=="Lvc8QP1UJPU"),...VIDEOS.filter(v=>v.id==="pNpMRCMHWjU")]:VIDEOS;
+  const ordem=()=> lg()==="en"?[...VIDEOS.filter(v=>v.aviso&&v.id!=="pNpMRCMHWjU"),...VIDEOS.filter(v=>!v.aviso&&v.id!=="Lvc8QP1UJPU"),...VIDEOS.filter(v=>v.id==="Lvc8QP1UJPU"),...VIDEOS.filter(v=>v.id==="pNpMRCMHWjU")]:VIDEOS;
   function filtros(){
     const est=[...new Set(VIDEOS.map(v=>T(v.sub)))], yts=[...new Set(VIDEOS.filter(v=>!v.aviso).map(v=>v.canal))];
     const chip=(tipo,val,rot,on)=>`<button class="chip" data-gr="${tipo}" data-val="${esc(val)}" aria-pressed="${on}">${esc(rot)}</button>`;
