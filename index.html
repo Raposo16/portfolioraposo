@@ -646,6 +646,7 @@ const VIDEOS = [
   yt("aVg9EVSKEI4", L("Can I survive 24 hours of GTA 6 without my wife losing it?","Can I survive 24 hours of GTA 6 without my wife losing it?","Can I survive 24 hours of GTA 6 without my wife losing it?"), "Taj and B Family", SUB.infantil),
   yt("itXl2HKcY_c", L("Our Son is Moving Out...","Our Son is Moving Out...","Our Son is Moving Out..."), "Taj and B Family", SUB.infantil),
   yt("7Dt32X6qCb0", L("10 Roblox Games You're Missing Out On!","10 Roblox Games You're Missing Out On!","10 Roblox Games You're Missing Out On!"), "MeekoBlox", SUB.games),
+  yt("-AkJECrs0-c", L("The GRINCH MOVED Into Our HOUSE… And Won’t LEAVE! 😱","The GRINCH MOVED Into Our HOUSE… And Won’t LEAVE! 😱","The GRINCH MOVED Into Our HOUSE… And Won’t LEAVE! 😱"), "The Nixon Fam", SUB.infantil),
   yt("pZMju7yFyw0", L("Cali Got a Surprise From Her Secret Crush!","Cali Got a Surprise From Her Secret Crush!","Cali Got a Surprise From Her Secret Crush!"), "The Nixon Fam", SUB.infantil),
   yt("rTHDaHe5RPc", L("Aprimoramento de edição","Editing enhancement","Mejora de edición"), "Felipe Raposo", SUB.aprim, {aviso:true, desc:L("Editing enhancement of an existing channel's video.","Editing enhancement of an existing channel's video.","Editing enhancement of an existing channel's video.")}),
   yt("gt2_XKcwvNA", L("Treinei perna com um Classic Physique e passei mal","I trained legs with a Classic Physique athlete and felt sick","Entrené pierna con un Classic Physique y me sentí mal"), "Albbino", SUB.fitness),
@@ -668,6 +669,7 @@ const THUMBS = [
 ];
 /* Canais. foto/ig só onde já existem no site atual. */
 const CANAIS = [
+  {n:"The Nixon Fam", foto:"clientes/the-nixon-fam.jpg", yt:"thenixonfamm"},
   {n:"Hugo Souza", foto:"clientes/hugo-souza.jpg", yt:"goleirohugosouza"},
   {n:"Potetos Deu Play", foto:"clientes/potetos-deu-play.jpg", yt:"PotetosDeuPlay"},
   {n:"Antonela Braga", foto:"clientes/antonela-braga.jpg", ig:"antonelabraga"},
@@ -785,7 +787,7 @@ function renderAll(){
 const AVISO="Notice: this is an editing enhancement of an existing channel's video.";
 const VITRINE_PT=["Lvc8QP1UJPU","kzO1vLPsTuY","P378KlLbGTA","aVg9EVSKEI4","OV-ylnygKgg","AbwvD3kMCe0","QXnHaYcERTU","h_HO1Cl8ePY","om2nfCoXRlk","VEZ-RyPVkJk","itXl2HKcY_c","rTHDaHe5RPc","gt2_XKcwvNA","kI4MBIVZYrw","8xGPS7JHm0I","DdpckM69HsQ","teCZLRFOlaI","pNpMRCMHWjU"];
 /* em inglês, o vídeo de aprimoramento abre no centro; Victor fica à esquerda e Leozinn à direita */
-const VITRINE_EN=["itXl2HKcY_c","aVg9EVSKEI4","7Dt32X6qCb0","pZMju7yFyw0","Lvc8QP1UJPU","VEZ-RyPVkJk","rTHDaHe5RPc","kzO1vLPsTuY","P378KlLbGTA","OV-ylnygKgg","AbwvD3kMCe0","QXnHaYcERTU","h_HO1Cl8ePY","om2nfCoXRlk","gt2_XKcwvNA","kI4MBIVZYrw","8xGPS7JHm0I","DdpckM69HsQ","teCZLRFOlaI","pNpMRCMHWjU"];
+const VITRINE_EN=["itXl2HKcY_c","aVg9EVSKEI4","7Dt32X6qCb0","-AkJECrs0-c","pZMju7yFyw0","Lvc8QP1UJPU","VEZ-RyPVkJk","rTHDaHe5RPc","kzO1vLPsTuY","P378KlLbGTA","OV-ylnygKgg","AbwvD3kMCe0","QXnHaYcERTU","h_HO1Cl8ePY","om2nfCoXRlk","gt2_XKcwvNA","kI4MBIVZYrw","8xGPS7JHm0I","DdpckM69HsQ","teCZLRFOlaI","pNpMRCMHWjU"];
 let VITRINE=VITRINE_PT;
 let atual=0;
 function renderVitrine(){
@@ -856,7 +858,7 @@ function layDeck(){
   document.querySelectorAll("#ddots button").forEach((b,i)=>b.setAttribute("aria-current",i===dTopo));
 }
 /* faixa de canais + frase que acende com a rolagem */
-const FAIXA=[["Hugo Souza","hugo-souza","60K"],["Emilly Vick","emilly-vicky","32.7M"],["Katlenof","katlenof","18.5M"],["Void X","void-x","746K"],["Antonela Braga","antonela-braga","194K"],["Potetos Deu Play","potetos-deu-play","247K"],["Victor Nômade Nutella","victor-nomade-nutella","77K"],["Kaique Nômade","kaique-nomade",""],["Albbino","albbino",""]];
+const FAIXA=[["The Nixon Fam","the-nixon-fam","2.25M"],["Hugo Souza","hugo-souza","60K"],["Emilly Vick","emilly-vicky","32.7M"],["Katlenof","katlenof","18.5M"],["Void X","void-x","746K"],["Antonela Braga","antonela-braga","194K"],["Potetos Deu Play","potetos-deu-play","247K"],["Victor Nômade Nutella","victor-nomade-nutella","77K"],["Kaique Nômade","kaique-nomade",""],["Albbino","albbino",""]];
 const MOSAICO=["VEZ-RyPVkJk","kzO1vLPsTuY","teCZLRFOlaI","h_HO1Cl8ePY","gt2_XKcwvNA","8xGPS7JHm0I","DdpckM69HsQ"];
 function renderDinamico(){
   $("#mtrack").innerHTML=[...FAIXA,...FAIXA].map(([n,f,x])=>`<div class="mchip"><img src="clientes/${f}.jpg" alt="" loading="lazy"><b>${esc(n)}</b>${x?`<small>${LANG==="en"?x:x.replace(".",",")}</small>`:""}</div>`).join("");
